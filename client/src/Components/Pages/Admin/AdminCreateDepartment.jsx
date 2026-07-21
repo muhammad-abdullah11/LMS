@@ -43,7 +43,7 @@ function AdminCreateDepartment() {
       toast.success(res.data.message);
       navigate(-1);
     } catch (error) {
-      toast.success(error?.response?.data?.message || "Failed to create department");
+      toast.error(error?.response?.data?.message || "Failed to create department");
     } finally {
       setLoading(false);
     }

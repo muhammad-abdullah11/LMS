@@ -52,7 +52,7 @@ function AdminEditAnnouncement() {
       } catch (error) {
         console.error(error);
         setLoading(false);
-        toast.success("Failed to load announcement");
+        toast.error("Failed to load announcement");
       }
     }
 
@@ -107,7 +107,7 @@ if (file) {
       navigate(-1);
     } catch (err) {
       console.error(err);
-      toast.success("Failed to update announcement");
+      toast.error("Failed to update announcement");
     } finally {
       setBtnLoading(false);
     }

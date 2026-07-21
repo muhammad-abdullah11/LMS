@@ -58,7 +58,7 @@ function AdminEditDepartment() {
       toast.success(res.data.message);
       navigate(-1); // Go back to previous page
     } catch (err) {
-      toast.success(err?.response?.data?.message || "Failed to update department");
+      toast.error(err?.response?.data?.message || "Failed to update department");
     } finally {
       setSubmitLoading(false);
     }

@@ -45,7 +45,7 @@ function AdminCreateUser() {
       navigate(-1);
     } catch (error) {
       console.error(error);
-      toast.success(error?.response?.data?.message || "Failed to create user");
+      toast.error(error?.response?.data?.message || "Failed to create user");
     } finally {
       setLoading(false);
     }

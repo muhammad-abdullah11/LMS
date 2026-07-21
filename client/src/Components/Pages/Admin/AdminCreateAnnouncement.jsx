@@ -57,7 +57,7 @@ function AdminCreateAnnouncement() {
       navigate(-1);
     } catch (error) {
       console.error(error);
-      toast.success("Failed to create announcement");
+      toast.error("Failed to create announcement");
     } finally {
       setLoading(false);
     }

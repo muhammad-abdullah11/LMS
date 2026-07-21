@@ -50,7 +50,7 @@ function AdminCreateCourse() {
       navigate(-1);
     } catch (error) {
       console.error(error);
-      toast.success("Failed to create course");
+      toast.error("Failed to create course");
     } finally {
       setLoading(false);
     }
