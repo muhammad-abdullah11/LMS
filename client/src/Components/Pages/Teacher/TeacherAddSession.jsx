@@ -59,7 +59,7 @@ function TeacherAddSession() {
     navigate(-1)
   } catch (error) {
     console.error(error.response?.data || error);
-    toast.success("Error adding session");
+    toast.error("Error adding session");
   }
 };
 

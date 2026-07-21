@@ -38,7 +38,7 @@ function TeacherCourse() {
   }
   const fetchAttachment = async () => {
     try {
-      const res = await axios.get(`/api/v1/attachment/get-all-attachments/${id}/""`,{
+      const res = await axios.get(`/api/v1/attachment/get-all-attachments/${id}/false`,{
     headers: {
       Authorization: `Bearer ${token}`
     }
@@ -51,7 +51,7 @@ function TeacherCourse() {
   
   const fetchAssignments = async () => {
     try {
-      const res = await axios.get(`/api/v1/assignments/get-all-assignments-by-course/${id}/""`,{
+      const res = await axios.get(`/api/v1/assignments/get-all-assignments-by-course/${id}/false`,{
     headers: {
       Authorization: `Bearer ${token}`
     }

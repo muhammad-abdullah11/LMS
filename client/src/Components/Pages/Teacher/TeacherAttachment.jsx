@@ -39,15 +39,16 @@ function TeacherAttachment() {
 
   const togglePrivacy = async (id, item) => {
   try {
-    const res = await axios.patch(`/api/v1/attachment/toggle-privacy/${id}/${item}`,{
+    const res = await axios.patch(`/api/v1/attachment/toggle-privacy/${id}/${item}`,{},{
     headers: {
       Authorization: `Bearer ${token}`
     }
   });
     toast.success(res.data.message);
+    fetchAttachment();
   } catch (error) {
     console.error(error);
-    toast.success("Something went wrong");
+    toast.error("Something went wrong");
   }
 };
 
@@ -63,7 +64,7 @@ const handleDelete = async () => {
     navigate(-1); 
   } catch (error) {
     console.error("Delete failed:", error);
-    toast.success("Failed to delete assignment.");
+    toast.error("Failed to delete assignment.");
   }
 };
 

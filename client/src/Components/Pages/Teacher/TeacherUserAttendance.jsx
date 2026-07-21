@@ -25,7 +25,7 @@ const TeacherUserAttendance = () => {
 
   useEffect(() => {
     fetchAllClasses();
-  });
+  }, [courseId]);
 
   return (
    <div className="px-4 sm:px-7 py-5 relative">

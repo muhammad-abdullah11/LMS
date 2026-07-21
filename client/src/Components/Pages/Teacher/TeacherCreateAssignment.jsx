@@ -64,7 +64,7 @@ const TeacherCreateAssignment = () => {
       toast.success("Assignment created successfully!");
     } catch (err) {
       console.error("Error creating assignment:", err);
-      toast.success("Failed to create assignment. Try again.");
+      toast.error("Failed to create assignment. Try again.");
     } finally {
       setLoading(false);
       navigate(-1)

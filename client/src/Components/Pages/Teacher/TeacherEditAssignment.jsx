@@ -63,7 +63,7 @@ const TeacherEditAssignment = () => {
       navigate(-1);
     } catch (err) {
       console.error(err);
-      toast.success("Error updating assignment.");
+      toast.error("Error updating assignment.");
     } finally {
       setLoading(false);
     }

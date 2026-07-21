@@ -71,7 +71,7 @@ const TeacherEditAttachment = () => {
 
     } catch (err) {
       console.error("Error:", err);
-      toast.success("Failed to create assignment.");
+      toast.error("Failed to create assignment.");
     } finally {
       setLoading(false);
     }
