@@ -122,8 +122,7 @@ module.exports.assignmentsSubmissions = async (req, res) => {
 
     return res.status(200).json({
       success: true,
-      message: "Assignment submitted successfully",
-      assignment
+      message: "Assignment submitted successfully"
     });
 
   } catch (error) {
@@ -149,7 +148,7 @@ module.exports.getAssignmentById = async (req,res) => {
       if(!assignment){
         return res.status(404).json({message:"Assignment not found"})
       };
-      const submissionStatus = await Assignment.findOne({_id:id,"submissions.student": uId}).select("submissions.submittedAt submissions.files submissions.remarks -_id");
+      const submissionStatus = await Assignment.findOne({_id:id,"submissions.student": req.user._id}).select("submissions.submittedAt submissions.files submissions.remarks submissions.marks -_id");
 
       return res.status(200).json({success:true,message:"Assignment found successfully",assignment,submissionStatus});
 
@@ -251,18 +250,16 @@ module.exports.editAssignment = async (req,res) => {
   const {title,description,course,author,dueDate,maxMarks,fileName,allowSubmissionsAfterDueDate,isPublic,typeSubmission} = req.   
     body;
 
-    let attachments = null;
-        if (req.uploadInfo) {
-            attachments = {
-                filename: fileName,
-                url: req.uploadInfo.url,
-            };
-        }
+    const updateData = {title,description,course,author,dueDate,maxMarks,allowSubmissionsAfterDueDate,isPublic,typeSubmission};
+    if (req.uploadInfo) {
+        updateData.attachments = {
+            filename: fileName,
+            url: req.uploadInfo.url,
+        };
+    }
     
   try {
-    const assignment = await Assignment.findByIdAndUpdate(id,
-        {title,description,course,author, dueDate,maxMarks,attachments,allowSubmissionsAfterDueDate,isPublic,typeSubmission
-    },{new:true})
+    const assignment = await Assignment.findByIdAndUpdate(id, updateData, {new:true})
     
     if(!assignment){
       return res.status(404).json({message:"Assignment not found!"})

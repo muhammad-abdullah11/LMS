@@ -103,7 +103,7 @@ module.exports.getAttachmentById = async (req,res) => {
       if(!attachment){
         return res.status(404).json({message:"attachment not found"})
       };
-      const submissionStatus = await Attachment.findOne({_id:id,"submissions.student": uId}).select("submissions.submittedAt submissions.files submissions.remarks -_id");
+      const submissionStatus = await Attachment.findOne({_id:id,"submissions.student": req.user._id}).select("submissions.submittedAt submissions.files submissions.remarks submissions.marks -_id");
       return res.status(200).json({success:true,message:"attachment found successfully",attachment,submissionStatus});
   } catch (error) {
     
@@ -179,8 +179,7 @@ module.exports.attachmentsSubmissions = async (req, res) => {
 
     return res.status(200).json({
       success: true,
-      message: "attachment submitted successfully",
-      attachment
+      message: "attachment submitted successfully"
     });
 
   } catch (error) {
@@ -250,18 +249,16 @@ module.exports.updateAttachment = async (req,res) => {
   const {title,description,course,author,dueDate,maxMarks,fileName,allowSubmissionsAfterDueDate,isPublic,typeSubmission} = req.   
     body;
 
-    let attachments = null;
-        if (req.uploadInfo) {
-            attachments = {
-                filename: fileName,
-                url: req.uploadInfo.url,
-            };
-        }
+    const updateData = {title,description,course,author,dueDate,maxMarks,allowSubmissionsAfterDueDate,isPublic,typeSubmission};
+    if (req.uploadInfo) {
+        updateData.files = [{
+            fileName: fileName || req.uploadInfo.filename,
+            fileUrl: req.uploadInfo.url
+        }];
+    }
     
   try {
-    const attachment = await Attachment.findByIdAndUpdate(id,
-        {title,description,course,author, dueDate,maxMarks,attachments,allowSubmissionsAfterDueDate,isPublic,typeSubmission
-    },{new:true})
+    const attachment = await Attachment.findByIdAndUpdate(id, updateData, {new:true})
     
     if(!attachment){
       return res.status(404).json({message:"Assignment not found!"})
