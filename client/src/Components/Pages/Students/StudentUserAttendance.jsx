@@ -105,7 +105,7 @@ const course = {
     </p>
   )}
 
-  {totalPresent?.length && (
+  {totalPresent !== null && (
     <div className="border border-gray-300 rounded-lg bg-gray-50 p-4 text-center font-semibold">
       Total: {totalPresent}/{attendance.length}
     </div>
@@ -157,7 +157,7 @@ const course = {
       )}
     </tbody>
 
-    {totalPresent?.length && (
+    {totalPresent !== null && (
       <tfoot>
         <tr>
           <td

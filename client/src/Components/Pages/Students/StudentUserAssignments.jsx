@@ -34,7 +34,7 @@ function StudentUserAssignments() {
 
   useEffect(() => {
     fetchAssignment();
-  }, [assignment]);
+  }, [id]);
 
   useEffect(() => {
     if (!assignment) return;

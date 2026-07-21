@@ -2,7 +2,6 @@ import React from 'react'
 
 function CourseIntroduction(props) {
     const course = props.course;
-    console.warn(props)
     return (
         <div className="p-5 border border-zinc-300 my-2">
             <h2 className="text-[#2b4e84] font-bold text-3xl">
