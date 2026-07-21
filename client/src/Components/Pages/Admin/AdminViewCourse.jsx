@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Card, Avatar, List, Tag, Spin, Typography, Divider } from "antd";
 import { UserOutlined, FileOutlined } from "@ant-design/icons";
+import axios from "axios";
 
 const { Title, Text, Paragraph } = Typography;
 
@@ -9,12 +10,14 @@ function AdminViewCourse() {
   const { id } = useParams();
   const [courseData, setCourseData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const token = localStorage.getItem("token");
 
   useEffect(() => {
-    fetch(`/api/v1/courses/get-course-admin/${id}`)
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.success) setCourseData(data.data);
+    axios.get(`/api/v1/courses/get-course-admin/${id}`, {
+      headers: { Authorization: `Bearer ${token}` }
+    })
+      .then((res) => {
+        if (res.data.success) setCourseData(res.data.data);
       })
       .catch((err) => console.error(err))
       .finally(() => setLoading(false));

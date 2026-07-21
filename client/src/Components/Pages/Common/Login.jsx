@@ -24,7 +24,7 @@ function Login() {
             const userFrom = {
                 email, password
             }
-            const res = await axios.post("/api/v1/auth/user/login", userFrom, { headers: { contentType: "application/json" } })
+            const res = await axios.post("/api/v1/auth/user/login", userFrom)
             toast.success(res.data.message)
             const user = res.data.user
 

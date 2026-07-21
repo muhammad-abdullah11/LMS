@@ -1,32 +1,38 @@
-import { useState,useEffect } from 'react'
+import { useState,useEffect, useRef } from 'react'
 import { io } from 'socket.io-client';
 import axios from 'axios'
 
 function AllUsers() {
   
-  const socket = io('http://localhost:5000'); // Backend URL
+  const socketRef = useRef(null);
   const [users, setusers] = useState(null)
-  
-const [onlineUsers, setOnlineUsers] = useState([]);
+  const [onlineUsers, setOnlineUsers] = useState([]);
+  const token = localStorage.getItem("token");
 
   useEffect(() => {
-    socket.on('online_users', (users) => {
+    socketRef.current = io(window.location.origin, {
+      auth: { token }
+    });
+
+    socketRef.current.on('online_users', (users) => {
       setOnlineUsers(users);
     });
 
-    // Example: send your username when app loads
-    socket.emit('user_online', 'John');
+    socketRef.current.emit('user_online', localStorage.getItem("userId"));
 
     return () => {
-      socket.disconnect();
+      if (socketRef.current) {
+        socketRef.current.disconnect();
+      }
     };
   }, []);
 
-  console.error(onlineUsers)
   const fetchAllUsers = async ()=>{
 
     try{
-      const res = await axios.get("/api/v1/user/get-all--users")
+      const res = await axios.get("/api/v1/user/get-all--users", {
+        headers: { Authorization: `Bearer ${token}` }
+      })
       setusers(res.data.users)
     }catch(error){
       console.error(error)
