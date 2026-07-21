@@ -12,9 +12,6 @@ const attendanceSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-const Attendance = mongoose.model("Attendance", attendanceSchema);
-module.exports = Attendance;
-
 const classSchema = new mongoose.Schema(
   {
     className: {
@@ -51,7 +48,6 @@ const classSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// compound index for quick queries by course + date range
 classSchema.index({ course: 1, startTime: 1 });
 
 const Class = mongoose.model("Class", classSchema);
