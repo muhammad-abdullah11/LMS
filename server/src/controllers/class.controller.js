@@ -83,10 +83,14 @@ module.exports.takeAttendance = async(req,res)=>{
 // get student attendance per course
 module.exports.getCourseAttendancePerStudent = async (req, res) => {
   const { userId, courseId } = req.params;
-  if (!userId || !courseId || !userId  || !courseId ) {
+  if (!userId || !courseId) {
     return res
       .status(400)
       .json({ message: "All field required--userId-courseId" });
+  }
+
+  if (req.user.role === "student" && req.user._id.toString() !== userId) {
+    return res.status(403).json({ message: "Access denied!" });
   }
 
   try {

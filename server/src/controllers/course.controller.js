@@ -191,6 +191,10 @@ module.exports.activateAndAssignCourse = async (req, res) => {
 module.exports.getCoursePerStudent = async (req, res) => {
   const { id } = req.params;
   try {
+    if (req.user.role === "student" && req.user._id.toString() !== id) {
+      return res.status(403).json({ message: "Access denied!" });
+    }
+
     const user = await User.findById(id);
     if (!user) {
       return res.status(404).json({ message: "User not found!" });
