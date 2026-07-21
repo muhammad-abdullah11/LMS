@@ -27,7 +27,7 @@ router.put("/edit-course/:id",isUserAdmin,editCourse)
 router.put("/active-course",isUserAdmin,activateAndAssignCourse);
 
 // get all course along -- with teacher-all students--all assignment--all attachment
-router.get("/get-course-admin/:id",getCourseByIdAdmin);
+router.get("/get-course-admin/:id",isUserAdmin,getCourseByIdAdmin);
 
 //  delete a course ist ID
 router.delete("/delete/:id",isUserAdmin,deleteCourse)
@@ -35,7 +35,7 @@ router.delete("/delete/:id",isUserAdmin,deleteCourse)
 
 //teacher routes
 // get all enrolled students of a course by its id
-router.get("/get-course/:id",getCourseById);
+router.get("/get-course/:id",isUserStudent,getCourseById);
 
 // get teacher course by id
 router.get("/get-instructor-courses/:id",isUserTeacher,getCoursesPerTeacher);
