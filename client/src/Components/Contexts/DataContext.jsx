@@ -20,6 +20,12 @@ function DataProvider({ children }) {
 
   const fetchAllData = async () => {
       const token = localStorage.getItem("token");
+      const role = localStorage.getItem("role");
+
+    if (!token || role !== "admin") {
+      setLoading(false);
+      return;
+    }
 
     try {
       const res = await axios.get("/api/v1/user/get-all-info",{
