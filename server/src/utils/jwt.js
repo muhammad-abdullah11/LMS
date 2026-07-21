@@ -11,7 +11,8 @@ const generateToken = (user, res) => {
   res.cookie('token', token, {
     sameSite: 'Strict',
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'dev',
+    secure: process.env.NODE_ENV === 'production',
+    path: '/',
   });
   return token;
 };
