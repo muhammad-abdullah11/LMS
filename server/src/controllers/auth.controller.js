@@ -18,8 +18,7 @@ module.exports.registerUser = async (req, res) => {
         const isAlreadyUser = await User.findOne({ email });
         if (isAlreadyUser) {
             return res.status(409).json({ 
-                message: "User already exists with this email", 
-                user: isAlreadyUser 
+                message: "User already exists with this email"
             });
         }
 
@@ -77,7 +76,7 @@ module.exports.loginUser = async (req, res) => {
 
     const user = await User.findOne({ email });
     if (!user) {
-      return res.status(404).json({
+      return res.status(401).json({
         status: 'error',
         message: 'Invalid credentials'
       });
@@ -116,7 +115,16 @@ module.exports.loginUser = async (req, res) => {
 // User logout
 module.exports.logoutUser = async(req,res)=>{
     try {   
-        res.cookie("token","",{httpOnly:true,expires:new Date(0)});
+        res.cookie("token","",{httpOnly:true,expires:new Date(0),path:'/'});
+        const token = req.cookies?.token || req.headers.authorization?.split(' ')[1];
+        if (token) {
+            try {
+                const jwt = require('jsonwebtoken');
+                const decoded = jwt.verify(token, process.env.JWT_SECRET);
+                const User = require('../models/user.model');
+                await User.findByIdAndUpdate(decoded.id, { $unset: { refreshToken: 1, refreshTokenExpires: 1 } });
+            } catch (e) {}
+        }
         return res.status(200).json({message:"Logout successful"})
     } catch (error) {
         console.error("Error in user logout:", error);
