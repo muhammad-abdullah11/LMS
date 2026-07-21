@@ -24,9 +24,8 @@ module.exports.isUserAdmin = async (req, res, next) => {
         if (user.role !== "admin") {
             return res.status(401).json({ message: "Unauthorized: Only admin can access" })
         }
-        else {
-            next()
-        }
+        req.user = user;
+        next();
     } catch (error) {
         console.log(error)
         return res.status(401).json({ message: "Error in verify -user-admin" })

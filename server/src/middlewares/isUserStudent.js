@@ -28,6 +28,10 @@ module.exports.isUserStudent = async (req, res, next) => {
 
     const userObj = user.toObject();
     delete userObj.password;
+    delete userObj.resetPasswordToken;
+    delete userObj.resetPasswordExpires;
+    delete userObj.refreshToken;
+    delete userObj.refreshTokenExpires;
     req.user = userObj;
     next();
 
